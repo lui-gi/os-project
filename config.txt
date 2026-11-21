@@ -1,0 +1,8 @@
+# ignore this line cuz it starts with '#', then ignore line below bc it is empty
+
+seed=7
+jobs=6
+producers=2
+consumers=2
+capacity=2
+delay_ms=0
