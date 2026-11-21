@@ -1,1 +1,1 @@
-repo for os project, will soon paste details below
+repo for os project 2 (concurrent job processing)
