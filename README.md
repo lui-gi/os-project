@@ -17,7 +17,10 @@
     - we check each line if it's blank first, then if it's a valid key=value pair, then if it is a known key, then if it is a valid integer, then if it falls in the specified range
     - if key is missing we log it
 
-
+- update:
+    - now Config.java ignores blank lins and lines that start with #
+    - rejects missing keys, unknown keys, duplicate keys, noninteger values, out of rang evalues, and if called with no workers
+    - fix toString pls
 
 ## part two: job workload
 - jobs: 1 to jobs
@@ -25,7 +28,7 @@
     - p ows jobs p+1, then p+1+number of producers, then p+1+2*number of producers, etc.
 - Consumer takes one job at a given time. then removes it, lets go of the lock, sleeps depending on delay_ms, then finalizes/computes result, then announces when done, then repeats
 
-
+JobRecord.java, Workload.java
     
 ## part free: smoke test
 - here we gotta show we can start 2 threads and wait for the 2 threads to finish
