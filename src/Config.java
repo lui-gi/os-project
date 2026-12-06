@@ -62,16 +62,48 @@ public class Config {
             String raw = line.substring(eq + 1).strip();
 
             int k = 0;
-            while () {
+            while (k < KEYS.length && !KEYS[k].equals(key)) {
+                k++
+            }
+
+            if (k == KEYS.length) {
+                throw new IllegalArgumentException(where + "unknown key: " + key);
+            }
+
+            if (seen[k]) {
+                throw new IllegalArgumentException(where + "duplicate key: " + key);
+            }
+
+            int value;
+
+            try {
+                value = Integer.parseInt(raw);
+
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(where + "value for '" + key + "' is not an integer: '" + raw + "'"
+            }
+            
+            if (value < MIN[k] || value > MAX[k]) {
+                throw new IllegalArgumentException(where + "value for '" + key + "' must be in range " + MIN[k] + " to " + MAX[k] + ", instead we got "+ value);
+            }
+            values[k] = value;
+            seen[k] = true;
+        }
+
+        for (int k = 0; k < KEYS.length; k++) {
+            if (!seen[k]) {
+                throw new IllegalArgumentException("missing key '" + KEYS[k] + "'");
 
             }
         }
+        return new Config(values);
 
 
     }
 
+    // @Override i think
     public String toString() {
-
+        return "seed=" + seed + " jobs=" + jobs + " producers=" + producers + " consumers=" + consumers + " capacity=" + capacity + " delay_ms=" + delay_ms;
     }
 }
 	
