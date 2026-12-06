@@ -12,7 +12,7 @@
 - will use config/ for future alternate/test configs, so made it for better organization
 
 - Config.java:
-    - keys and their range is placed in a java dictionary (java.util.Map)
+    - keys and their range is placed in a java dictionary (java.util.Map), might change it to regular list though
     - need to make sure the keys are in a valid range
     - we check each line if it's blank first, then if it's a valid key=value pair, then if it is a known key, then if it is a valid integer, then if it falls in the specified range
     - if key is missing we log it
@@ -27,6 +27,10 @@
 
 
     
+## part free: smoke test
+- here we gotta show we can start 2 threads and wait for the 2 threads to finish
+- also need to force a race condition just like the slides (shared counter but didn't read-modify-write)
+- then do a corrected version of ^ where we do an atomic operation (just wrap the operations in a single functon probs)
 
 ## verbatim
 
