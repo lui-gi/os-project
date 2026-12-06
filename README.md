@@ -20,7 +20,13 @@
 
 
 ## part two: job workload
+- jobs: 1 to jobs
+- Producer p owns jobs
+    - p ows jobs p+1, then p+1+number of producers, then p+1+2*number of producers, etc.
+- Consumer takes one job at a given time. then removes it, lets go of the lock, sleeps depending on delay_ms, then finalizes/computes result, then announces when done, then repeats
 
+
+    
 
 ## verbatim
 
