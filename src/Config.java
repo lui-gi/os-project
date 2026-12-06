@@ -32,7 +32,8 @@ public class Config {
         capacity = v[4];
         delay_ms = v[5];
     }
-
+    
+    // reads given file, reads thru all the lines
     public static Config load(Path file) {
         String[] lines;
         try {
@@ -40,6 +41,33 @@ public class Config {
         } catch (IOException e) {
             throw new IllegalArgumentException("cannot read file: " + e.getMessage());
         }
+
+        int[] values = new int[KEYS.length];
+        boolean[] seen = new boolean[KEYS.length];
+
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i].strip();
+            
+            if (line.isEmpty() || line.startsWith('#')) {
+                continue;
+            }
+
+            String where = "line " + (i+1) + ": ";
+            int eq = line.indexOf('=');
+            if (eq<0) {
+                throw new IllegalArgumentException(where + "expected key=value pair, but got this instead: '" + line + "'");
+            }
+
+            String key = line.substring(0, eq).strip();
+            String raw = line.substring(eq + 1).strip();
+
+            int k = 0;
+            while () {
+
+            }
+        }
+
+
     }
 
     public String toString() {
