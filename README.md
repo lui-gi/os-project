@@ -8,6 +8,17 @@
 - ux:
     - command-line option menu: user should be able to select cv or sem
 
+- placing config in its own directory: config/
+- will use config/ for future alternate/test configs, so made it for better organization
+
+- Config.java:
+    - keys and their range is placed in a java dictionary (java.util.Map)
+    - need to make sure the keys are in a valid range
+    - we check each line if it's blank first, then if it's a valid key=value pair, then if it is a known key, then if it is a valid integer, then if it falls in the specified range
+    - if key is missing we log it
+
+
+
 ## part two: job workload
 
 

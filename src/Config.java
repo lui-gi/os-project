@@ -25,5 +25,17 @@ public class Config {
     };
     private static final int[] MIN = {};
     private static final int[] MAX = {};
+
+    private Config() {
+        this.seed = v.get
+    }
+
+    public static Config load(Path file) {
+    
+    }
+
+    public String toString() {
+
+    }
 }
 	
