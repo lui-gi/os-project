@@ -1,0 +1,53 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
+
+/* note to self, for ez access
+ You may use standard threads, mutexes, condition variables, semaphores, atomics, and ordinary containers.
+Implement queue synchronization yourself behind put/get operations or equivalent protected methods. Do not
+use a built-in blocking queue, executor, thread pool, synchronized collection, custom spinlock, custom
+semaphore internals, or one global lock around the entire workload.
+Use one queue mutex to protect queue state, occupancy, event-log bookkeeping, and shared statistics updates.
+Keep locked work short. Job processing and artificial delays must occur outside the queue mutex. All accesses to
+the shared queue must follow its protection rule.
+*/
+
+// this is for fifo queue, lock + printing stats n stuff
+public class JobQueue {
+	final int capacity;
+	final ArrayDeque<String> queue = new ArrayDeque<>();
+	final ReentrantLock lock = new ReentrantLock();
+
+	private final List<String> events = new ArrayList<>();
+	int produced;
+	int dequeued;
+	int completed;
+	long resultSum;
+	int maxOccupancy;
+
+	public JobQueue(int capacity) {
+		this.capacity = capacity;
+	}
+
+	abstract void put(String item, String actor) throws InterruptedException;
+	abstract String get(String actor) throws InterruptedException;
+
+	static boolean isStop(String item) {
+		return item.startsWith();
+	}
+	
+	void addAndLog() {}
+
+	String removeAndLog() {}
+
+	void done() {}
+
+	private void log () {}
+
+	void writeCsv() {}
+
+
+}
