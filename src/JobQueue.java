@@ -81,9 +81,21 @@ public class JobQueue {
 		
 	}
 
-	private void log () {}
+	private void log (String actor, String event, String jobId, String result) {
+		int seq = events.size() + 1;
 
-	void writeCsv() {}
+		events.add(
+			seq + "," + actor + "," + event + "," + jobId + "," + queue,size() + "," + result
+		);
+	}
+
+	void writeCsv() throws IOException {
+		List<String> lines = new ArrayList<>();
+
+		lines.add();
+		lines.addAll();
+		Files.write(file, lines);
+	}
 
 
 }

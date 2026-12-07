@@ -47,6 +47,7 @@ public class CvQueue extends JobQueue {
 	@Override
 	String get(String actor) throws InterruptedException {
 		lock.lock();
+		
 		try {
 			while (queue.isEmpty()) {
 				notEmpty.await();
