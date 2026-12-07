@@ -63,7 +63,7 @@ public class Config {
 
             int k = 0;
             while (k < KEYS.length && !KEYS[k].equals(key)) {
-                k++
+                k++;
             }
 
             if (k == KEYS.length) {

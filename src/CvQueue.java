@@ -21,7 +21,7 @@ public class CvQueue extends JobQueue {
 	private final Condition notEmpty = lock.newCondition();
 
 
-	CvQueue(int capacity) {
+	public CvQueue(int capacity) {
 		super(capacity);
 	}
 	
