@@ -8,9 +8,8 @@ public class SmokeTest {
 			workers[i] = new Thread()
 		}
 		*/
-		Thread james = new Thread();
-		james.setName("MF JAMES");
+		Thread luigi = Thread.currentThread();
 
-		james.start();
+		System.out.println("TESTINGINTEPOIHJT:DLOKHJAP be like" + luigi);
 	}
 }
