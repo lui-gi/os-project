@@ -45,13 +45,14 @@ public class JobQueue {
 	// will use this to change queue, update dem stats, and record whatever happened
 	void addAndLog(String item, String actor) {
 		queue.addLast(item);
-		maxOccupancy = Math.max(m
+		maxOccupancy = Math.max(maxOccupancy, queue.size());
+
 		
 		if (isStop(item)) {
-			log();
+			log(actor, "STOP_ENQ", item, "-");
 		} else {
 			produced++;
-			log();
+			log(actor, "ENQ", item, "-");
 		}
 	}
 
@@ -60,10 +61,10 @@ public class JobQueue {
 		String item = queue.removeFirst();
 		
 		if (isStop(item)) {
-			log();
+			log(actor, "STOP_GET", item, "-");
 		} else {
 			dequeued++;
-			log();
+			log(actor, "DEQ", item, "-");
 		}
 	}
 
@@ -73,7 +74,7 @@ public class JobQueue {
 		try {
 			completed++;
 			resultSum += result;
-			log();
+			log(actor, "DONE", String.valueOf(job), String.valueOf(result));
 		} finally {
 			lock.unlock();
 		}
@@ -92,8 +93,8 @@ public class JobQueue {
 	void writeCsv() throws IOException {
 		List<String> lines = new ArrayList<>();
 
-		lines.add();
-		lines.addAll();
+		lines.add("seq,actor,event,job_id,occupancy,result");
+		lines.addAll(events);
 		Files.write(file, lines);
 	}
 
