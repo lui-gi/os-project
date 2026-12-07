@@ -17,7 +17,7 @@ public class RaceForced {
 	
 	static void step(String worker) {
 		int value = counter.get();
-		printStep();
+		printStep(worker, "READ", value);
 		value = value + 1;
 
 		// gate.await(); error: "must be caught or declared to be thrown"
@@ -29,17 +29,20 @@ public class RaceForced {
 
 
 		counter.set(value);
-		printStep();
+		printStep(worker, "WRITE", value);
 
 	}
-	static void printStep() {
-		System.out.println("AY YO");	
+	static void printStep(String worker, String action, int ownValue) {
+		step++;
+		System.out.println(step + " " + worker + " " + action + " ownValue=" + ownValue + " counter=" + counter.get());
+
 	}
 
 	// actual threads and lost update test here
 	public static void main(String[] args) throws InterruptedException {
-		System.out.println("<-- FORCED RACE START -->");
+		System.out.println("<-- FORCED RACE START -->\n");
 		System.out.println("counter initial value: " + counter.get());
+		System.out.println("step worker action ownValue counter");
 
 		Thread a = new Thread(() -> step("a"));
 		Thread b = new Thread(() -> step("b"));
@@ -51,7 +54,7 @@ public class RaceForced {
 
 		System.out.println("final counter value: " + counter.get());
 		System.out.println("final counter value should have been 2");
-		System.out.println("<-- FORCED RACE END -->");
+		System.out.println("\n<-- FORCED RACE END -->");
 	}
 
 }
