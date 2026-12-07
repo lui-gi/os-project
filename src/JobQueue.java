@@ -17,8 +17,11 @@ the shared queue must follow its protection rule.
 
 // this is for fifo queue, lock + printing stats n stuff
 public class JobQueue {
+	// max amt of stuff in the queue
 	final int capacity;
+	// my queue, which is fifo, holds job IDs or STOP
 	final ArrayDeque<String> queue = new ArrayDeque<>();
+	// mutex locky for the queue
 	final ReentrantLock lock = new ReentrantLock();
 
 	private final List<String> events = new ArrayList<>();
@@ -39,8 +42,10 @@ public class JobQueue {
 		return item.startsWith();
 	}
 	
+	// will use this to change queue, update dem stats, and record whatever happened
 	void addAndLog() {}
 
+	// same thing ^
 	String removeAndLog() {}
 
 	void done() {}
