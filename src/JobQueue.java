@@ -43,7 +43,16 @@ public class JobQueue {
 	}
 	
 	// will use this to change queue, update dem stats, and record whatever happened
-	void addAndLog() {}
+	void addAndLog(String item, String actor) {
+		queue.addLast(item);
+		maxOccupancy = Math.max(m
+		if (isStop(item)) {
+			log();
+		} else {
+			produced++;
+			log();
+		}
+	}
 
 	// same thing ^
 	String removeAndLog() {}

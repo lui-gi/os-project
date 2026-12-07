@@ -31,14 +31,30 @@ public class CvQueue extends JobQueue {
 		lock.lock();
 
 		try {
-
+			while (queue.size() == capacity) {
+				notFull.await();
+			}
+			addAndLog(item, actor);
+			notEmpty.signal();
 		} finally {
-
+			lock.unlock();
 		}
 	};
 
 	// consumers
 	@Override
-	String get() {};
+	String get(String actor) throws InterruptedException {
+		lock.lock();
+		try {
+			while (queue.isEmpty()) {
+				notEmpty.await();
+			}
+			String item = removeAndLog(actor);
+			notFull.signal();
+			return item;
+		} finally {
+			lock.unlock();
+		}
+	};
 
 }
