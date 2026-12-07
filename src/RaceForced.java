@@ -34,7 +34,7 @@ public class RaceForced {
 	}
 	static void printStep(String worker, String action, int ownValue) {
 		step++;
-		System.out.println(step + " " + worker + " " + action + " ownValue=" + ownValue + " counter=" + counter.get());
+		System.out.println("step=" + step + " " + worker + " " + action + " ownValue=" + ownValue + " counter=" + counter.get());
 
 	}
 
@@ -42,7 +42,6 @@ public class RaceForced {
 	public static void main(String[] args) throws InterruptedException {
 		System.out.println("<-- FORCED RACE START -->\n");
 		System.out.println("counter initial value: " + counter.get());
-		System.out.println("step worker action ownValue counter");
 
 		Thread a = new Thread(() -> step("a"));
 		Thread b = new Thread(() -> step("b"));
