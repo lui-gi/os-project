@@ -1,9 +1,15 @@
 public class SmokeTest {
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		// make two of these guys and print its ID once
-		Thread worker1 = new Thread(() -> );
-		Thread worker2 = new Thread(() -> );
+		Thread worker1 = new Thread(() -> System.out.println("Harry"));
+		Thread worker2 = new Thread(() -> System.out.println("Robbie"));
+		
+		worker1.start();
+		worker2.start();
+		worker1.join();
+		worker2.join();
 
+		System.out.println("smoke test test test");
 
 
 
