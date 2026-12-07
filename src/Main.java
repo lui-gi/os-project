@@ -14,12 +14,17 @@ public class Main
 		String outDir = argument(args, "--out");
 
 		if (!mode.equals("cv") && !mode.equals("sem")) {
-			
+			exit(1, "--mode MUST be either 'cv' or 'sem'");	
 		}
 
 		Config config = null;
 
-		try () {} catch {}
+		try {
+			config = Config.load(configFile);
+		} catch (IOException | IllegalArgumentException e) {
+			exit(1, "error lolz, the error file is: " + configFile + " and the error was " + e);
+		}
+
 
 		/* testing
 		Config config = new Config();
