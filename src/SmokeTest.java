@@ -1,15 +1,19 @@
 public class SmokeTest {
 	public static void main(String[] args) throws InterruptedException {
+		System.out.println("<-- SMOKE TEST BEGIN -->\n");
+
+		// look up "Runnable" maybe
 		// make two of these guys and print its ID once
-		Thread worker1 = new Thread(() -> System.out.println("Harry"));
-		Thread worker2 = new Thread(() -> System.out.println("Robbie"));
+		Thread worker1 = new Thread(() -> System.out.println("worker 1 running"));
+		Thread worker2 = new Thread(() -> System.out.println("worker 2 running"));
 		
 		worker1.start();
 		worker2.start();
 		worker1.join();
 		worker2.join();
 
-		System.out.println("smoke test test test");
+		System.out.println("both workers (worker 1 & worker 2) joined. < smoke test donzo >");
+		System.out.println("\n<-- SMOKE TEST DONE -->");
 
 
 
