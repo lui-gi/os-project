@@ -1,5 +1,5 @@
 // note to self: this is for the atomic counter
-import java.util.concurrenct.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicInteger;
 // replaces sleep() function, etc. (used for waiting until certain amount of threads reach whatever line)
 import java.util.concurrent.CyclicBarrier; 
 // note to self: Mutex = ReentrantLock
@@ -14,21 +14,44 @@ public class RaceForced {
 	static CyclicBarrier gate = new CyclicBarrier(2);
 	static ReentrantLock printLock = new ReentrantLock();
 	static int step = 0;
+	
+	static void step(String worker) {
+		int value = counter.get();
+		printStep();
+		value = value + 1;
+
+		// gate.await(); error: "must be caught or declared to be thrown"
+		try {
+			gate.await();	
+		} catch (Exception e) {
+			System.err.println(e);
+		}
+
+
+		counter.set(value);
+		printStep();
+
+	}
+	static void printStep() {
+		System.out.println("AY YO");	
+	}
 
 	// actual threads and lost update test here
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		System.out.println("<-- FORCED RACE START -->");
 		System.out.println("counter initial value: " + counter.get());
 
-		Thread a = new Thread();
-		Thread b = new Thread();
+		Thread a = new Thread(() -> step("a"));
+		Thread b = new Thread(() -> step("b"));
 
 		a.start();
 		b.start();
 		a.join();
 		b.join();
 
-		System.out.println(counter.get());
+		System.out.println("final counter value: " + counter.get());
+		System.out.println("final counter value should have been 2");
+		System.out.println("<-- FORCED RACE END -->");
 	}
 
 }
