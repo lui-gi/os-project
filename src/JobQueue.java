@@ -46,6 +46,7 @@ public class JobQueue {
 	void addAndLog(String item, String actor) {
 		queue.addLast(item);
 		maxOccupancy = Math.max(m
+		
 		if (isStop(item)) {
 			log();
 		} else {
@@ -55,9 +56,30 @@ public class JobQueue {
 	}
 
 	// same thing ^
-	String removeAndLog() {}
+	String removeAndLog(String actor) {
+		String item = queue.removeFirst();
+		
+		if (isStop(item)) {
+			log();
+		} else {
+			dequeued++;
+			log();
+		}
+	}
 
-	void done() {}
+	void done(String actor, int job, long result) {
+		lock.lock();
+
+		try {
+			completed++;
+			resultSum += result;
+			log();
+		} finally {
+			lock.unlock();
+		}
+
+		
+	}
 
 	private void log () {}
 
