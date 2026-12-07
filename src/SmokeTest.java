@@ -3,9 +3,10 @@ public class SmokeTest {
 		System.out.println("<-- SMOKE TEST BEGIN -->\n");
 
 		// look up "Runnable" maybe
+		Runnable work = () -> System.out.println("worker " + Thread.currentThread().getName() + " running");
 		// make two of these guys and print its ID once
-		Thread worker1 = new Thread(() -> System.out.println("worker 1 running"));
-		Thread worker2 = new Thread(() -> System.out.println("worker 2 running"));
+		Thread worker1 = new Thread(work,  "worker1");
+		Thread worker2 = new Thread(work, "worker2");
 		
 		worker1.start();
 		worker2.start();

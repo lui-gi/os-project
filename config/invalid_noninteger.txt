@@ -1,0 +1,7 @@
+# producers not an int
+seed=7
+jobs=6
+producers=lol
+consumers=2
+capacity=2
+delay_ms=0
