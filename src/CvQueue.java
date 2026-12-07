@@ -26,6 +26,7 @@ public class CvQueue extends JobQueue {
 	}
 	
 	// producers
+	// enter crit section, if it is full don't insert, sleep and release lock, but if there is room we shouyld insert a job and log, then signal wake to consumer, then lastly unlock
 	@Override
 	void put(String item, String actor) throws InterruptedException {
 		lock.lock();
@@ -42,6 +43,7 @@ public class CvQueue extends JobQueue {
 	};
 
 	// consumers
+	// same as producer where we enter critical section, wait in queue if nothing in queue to take, if a slot opened then we signal to producer 
 	@Override
 	String get(String actor) throws InterruptedException {
 		lock.lock();
