@@ -8,7 +8,7 @@ import java.util.List;
 public class Main 
 {
 	public Thread startConsumer(JobQueue queue, String name, Config config) {
-		Thread = thread new Thread(() -> {
+		Thread thread = new Thread(() -> {
 			try {
 				while(true) {
 					// snagging the jobs
@@ -28,7 +28,7 @@ public class Main
 					queue.done(name, job, result(job, config.seed));
 				}
 
-			} catch () {
+			} catch (InterruptedException e) {
 				exit(2, name + " was interrupted");
 			}
 		});
@@ -75,7 +75,7 @@ public class Main
 		}
 
 		// if it didn't already return then somethin is wrong,
-		exit(1, "missing " + flag + "\nusage: java -cp out/src Main --mode cv|sem --config path/to/file --out directory);
+		exit(1, "missing " + flag + "\nusage: java -cp out/src Main --mode cv|sem --config path/to/file --out directory");
 		return null;
 	}
 
@@ -144,7 +144,7 @@ public class Main
 		long elapsedMs = (System.nanoTime() - startTime) / 1_000_000;
 		
 		// stats of job queue run 
-		String summary = "mode=" + mode "\n"
+		String summary = "mode=" + mode + "\n"
 			+ "jobs=" + config.jobs + "\n"
 			+ "produced=" + queue.produced + "\n"
 			+ "dequeued=" + queue.dequeued + "\n"
@@ -152,7 +152,11 @@ public class Main
 			+ "result_sum=" + queue.resultSum + "\n"
 			+ "max_occupancy=" + queue.maxOccupancy + "\n"
 			+ "elapsed_ms=" + elapsedMs + "\n";
-
+		
+		Files.createDirectories(Path.of(outDir));
+		queue.writeCsv(Path.of(outDir, "events.csv"));
+		Files.writeString(Path.of(outDir, "summary.txt"), summary);
+		System.out.print(summary);
 
 
 		/* testing

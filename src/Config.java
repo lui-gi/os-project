@@ -80,7 +80,7 @@ public class Config {
                 value = Integer.parseInt(raw);
 
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException(where + "value for '" + key + "' is not an integer: '" + raw + "'"
+                throw new IllegalArgumentException(where + "value for '" + key + "' is not an integer: '" + raw + "'");
             }
             
             if (value < MIN[k] || value > MAX[k]) {
