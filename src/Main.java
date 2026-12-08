@@ -100,7 +100,7 @@ public class Main
 		try {
 			config = Config.load(configFile);
 		} catch (IOException | IllegalArgumentException e) {
-			exit(1, "error lolz, the error file is: " + configFile + " and the error was " + e);
+			exit(1, "The error file is: " + configFile + " and the error was " + e);
 		}
 
 		//JobQueue queue = mode.equals
