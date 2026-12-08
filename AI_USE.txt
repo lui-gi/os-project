@@ -1,0 +1,5 @@
+AI Use for this project:
+
+I did not use AI at all for this project. The programs were written by hand and I tended to StackOverflow and related forums for help, which massively took a toll on the amount of work I was able to output in a short period of time.
+
+However, by struggling for hours on end, I was able to learn a lot more regarding cv, sem, and working hands-on with the Java APIs regarding threads, mutexes, semaphores, and atomic counters.
