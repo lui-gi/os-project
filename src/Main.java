@@ -128,9 +128,32 @@ public class Main
 			producers.add(startProducer(queue, p, config));
 		}
 
-		for () {
-
+		for (Thread producer : producers) {
+			producer.join();
 		}
+
+		for (int i=1; i <= config.consumers; i++) {
+			queue.put("STOP" + k, "MAIN");
+		}
+
+		for (Thread consumer : consumers) {
+			consumer.join();
+		}
+
+		// elapsed time
+		long elapsedMs = (System.nanoTime() - startTime) / 1_000_000;
+		
+		// stats of job queue run 
+		String summary = "mode=" + mode "\n"
+			+ "jobs=" + config.jobs + "\n"
+			+ "produced=" + queue.produced + "\n"
+			+ "dequeued=" + queue.dequeued + "\n"
+			+ "completed=" + queue.completed + "\n"
+			+ "result_sum=" + queue.resultSum + "\n"
+			+ "max_occupancy=" + queue.maxOccupancy + "\n"
+			+ "elapsed_ms=" + elapsedMs + "\n";
+
+
 
 		/* testing
 		Config config = new Config();
