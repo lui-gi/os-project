@@ -105,7 +105,7 @@ public class Main
 
 		//JobQueue queue = mode.equals
 
-		JobQueue queue = mode.equals("cv") ? new CvQueue(config.capacity) : new CvQueue(config.capacity);//new SemQueue(config.capacity);	
+		JobQueue queue = mode.equals("cv") ? new CvQueue(config.capacity) : new SemQueue(config.capacity);	
 		
 		// time in nanoseconds
 		long startTime = System.nanoTime();
