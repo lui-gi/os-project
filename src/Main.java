@@ -7,6 +7,14 @@ import java.util.List;
 // testing cv mode first, load config first though
 public class Main 
 {
+	public Thread startConsumer() {
+
+	}
+
+	public Thread startProducer() {
+
+	}
+
 	public static void main(String[] args) 
 	{
 		String mode = argument(args, "--mode");
@@ -25,10 +33,28 @@ public class Main
 			exit(1, "error lolz, the error file is: " + configFile + " and the error was " + e);
 		}
 
+		//JobQueue queue = mode.equals
+
+		if (mode.equals("cv")) {
+			JobQueue = new CvQueue(config.capacity);
+		} else {
+			// JobQueue = new SemQueue(config.capacity);
+		}
+		
+		// time in nanoseconds
+		long startTime = System.nanoTime();
+
+		//making my consumer threadz
+		List<Thread> consumers = new ArrayList<>();
+
+		for (int i = 0; i < config.consumers; i++) {
+			consumers.add();
+		}
 
 		/* testing
 		Config config = new Config();
 		config.load("config/public.txt");
 		*/
 	}
+
 }
