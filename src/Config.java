@@ -1,24 +1,25 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 // follows the config file 
 
 public class Config { 
-    public final int seed;
-    public final int jobs;
-    public final int producers;
-    public final int consumers;
-    public final int capacity;
-    public final int delayMs;
+    private static final List<String> KEYS = List.of("seed", "jobs", "producers", "consumers", "capacity", "delay_ms");
+
+	int seed;
+    int jobs;
+    int producers;
+    int consumers;
+    int capacity;
+    int delayMs;
 
     // still need to handle errors like misisng keys, out of range stuff, etc (on the rubric)
     // < handle errors here >
     //
     
-    private static final String[] KEYS = {
-        "seed", "jobs", "producers", "consumers", "capacity", "delay_ms"
-    };
 
     // accepted values based on proj doc
     private static final int[] MIN = {0, 0, 1, 1, 1, 0};
@@ -34,76 +35,63 @@ public class Config {
     }
     
     // reads given file, reads thru all the lines
-    public static Config load(Path file) {
-        String[] lines;
-        try {
-            lines = Files.readAllLines(file).toArray(new String[0]);
-        } catch (IOException e) {
-            throw new IllegalArgumentException("cannot read file: " + e.getMessage());
-        }
+ 	static Config load(String path) throws IOException {
+		Map<String, Integer> values = new HashMap<>();
+		
+		for (String line : Files.readAllLines(Path.of(path))) {
+			line = line.stop();
+			if (line.isEmpty() || line.startsWith("#")) {
+				continue;
+			}
 
-        int[] values = new int[KEYS.length];
-        boolean[] seen = new boolean[KEYS.length];
+			String[] parts = line.split("=", 2);
+			if (parts.length != 2) {
+				throw new IllegalArgumentException("expected key=value, got [" + line + "]");
+			}
 
-        for (int i = 0; i < lines.length; i++) {
-            String line = lines[i].strip();
-            
-            if (line.isEmpty() || line.startsWith('#')) {
-                continue;
-            }
+			String key = parts[0].strip();
+			String text = parts[1].strip();
 
-            String where = "line " + (i+1) + ": ";
-            int eq = line.indexOf('=');
-            if (eq<0) {
-                throw new IllegalArgumentException(where + "expected key=value pair, but got this instead: '" + line + "'");
-            }
+			int index = KEYS.indexOf(key);
+			if (index == -1) {
+				throw new IllegalArgumentException("unknown key [" + key + "]");
+			}	
+			if (values.containsKey(key)) {
+				throw new IllegalArgumentException("duplicate key [" + key + "]");
+			}
 
-            String key = line.substring(0, eq).strip();
-            String raw = line.substring(eq + 1).strip();
+			int value;
+			try {
+				value = Integer.parseInt(text);
+			} catch (NumberFormatException e) {
+				throw new IllegalArgumentException("[" + key + "] is not an integer: [" + text + "]");
 
-            int k = 0;
-            while (k < KEYS.length && !KEYS[k].equals(key)) {
-                k++;
-            }
+			}
 
-            if (k == KEYS.length) {
-                throw new IllegalArgumentException(where + "unknown key: " + key);
-            }
+			if (value < MIN[index] || value > MAX[index]) {
+				throw new IllegalArgumentException("[" + key + "] must be between " + MIN[index] + " and " + MAX[index] + ", received this instead: [" + value + "]");
+			}
 
-            if (seen[k]) {
-                throw new IllegalArgumentException(where + "duplicate key: " + key);
-            }
+			values.put(key,value);
 
-            int value;
+		}
 
-            try {
-                value = Integer.parseInt(raw);
+		for (String key : KEYS) {
+			if (!values.containsKey(key)) {
+				throw new IllegalArgumentException("missing key [" + key + "]");
+			}
+		}
 
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException(where + "value for '" + key + "' is not an integer: '" + raw + "'");
-            }
-            
-            if (value < MIN[k] || value > MAX[k]) {
-                throw new IllegalArgumentException(where + "value for '" + key + "' must be in range " + MIN[k] + " to " + MAX[k] + ", instead we got "+ value);
-            }
-            values[k] = value;
-            seen[k] = true;
-        }
-
-        for (int k = 0; k < KEYS.length; k++) {
-            if (!seen[k]) {
-                throw new IllegalArgumentException("missing key '" + KEYS[k] + "'");
-
-            }
-        }
-        return new Config(values);
+		Config.config = new Config();
+		config.seed = values.get("seed");
+		config.jobs = ;
+		config.producers = ;
+		config.consumers = ;
+		config.capacity = ;
+		config.delayMs = ;
+		return config
+	}
 
 
-    }
-
-    // @Override i think
-    public String toString() {
-        return "seed=" + seed + " jobs=" + jobs + " producers=" + producers + " consumers=" + consumers + " capacity=" + capacity + " delay_ms=" + delay_ms;
-    }
 }
 	
