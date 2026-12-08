@@ -38,7 +38,21 @@ public class Main
 	}
 
 	public Thread startProducer() {
+		String name = "P" + p;
 
+		Thread thread = new Thread(() -> {
+			try {
+				for (int job = p+1; job <= config.jobs; job += config.producers) {
+					// for the producers
+					queue.put(String.valueOf(job), name);
+				}
+			} catch (InterruptedException e) {
+				exit(2, name + " was interrupted");
+			}
+		});
+
+		thread.start();
+		return thread;
 	}
 	
 	public long payload(int job, int seed) {
