@@ -37,7 +37,7 @@ public class Main
 		return thread;
 	}
 
-	public Thread startProducer() {
+	public Thread startProducer(JobQueue queue, int p, Config config) {
 		String name = "P" + p;
 
 		Thread thread = new Thread(() -> {
@@ -118,7 +118,18 @@ public class Main
 		List<Thread> consumers = new ArrayList<>();
 
 		for (int i = 0; i < config.consumers; i++) {
-			consumers.add();
+			consumers.add(startConsumer(queue, "C", c, config));
+		}
+
+		// making the producer threads
+		List<Thread> consumers = new ArrayList<>();
+
+		for (int i = 0; i < config.producers; i++) {
+			producers.add(startProducer(queue, p, config));
+		}
+
+		for () {
+
 		}
 
 		/* testing
