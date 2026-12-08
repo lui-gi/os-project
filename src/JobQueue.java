@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
-
+import java.nio.file.Path;
 /* note to self, for ez access
  You may use standard threads, mutexes, condition variables, semaphores, atomics, and ordinary containers.
 Implement queue synchronization yourself behind put/get operations or equivalent protected methods. Do not
@@ -66,6 +66,7 @@ public abstract class JobQueue {
 			dequeued++;
 			log(actor, "DEQ", item, "-");
 		}
+		return item;
 	}
 
 	void done(String actor, int job, long result) {
@@ -90,7 +91,7 @@ public abstract class JobQueue {
 		);
 	}
 
-	void writeCsv() throws IOException {
+	void writeCsv(Path file) throws IOException {
 		List<String> lines = new ArrayList<>();
 
 		lines.add("seq,actor,event,job_id,occupancy,result");

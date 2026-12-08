@@ -7,7 +7,7 @@ import java.util.List;
 // testing cv mode first, load config first though
 public class Main 
 {
-	public Thread startConsumer(JobQueue queue, String name, Config config) {
+	static Thread startConsumer(JobQueue queue, String name, Config config) {
 		Thread thread = new Thread(() -> {
 			try {
 				while(true) {
@@ -37,7 +37,7 @@ public class Main
 		return thread;
 	}
 
-	public Thread startProducer(JobQueue queue, int p, Config config) {
+	static Thread startProducer(JobQueue queue, int p, Config config) {
 		String name = "P" + p;
 
 		Thread thread = new Thread(() -> {
@@ -113,14 +113,14 @@ public class Main
 		//making my consumer threadz
 		List<Thread> consumers = new ArrayList<>();
 
-		for (int i = 0; i < config.consumers; i++) {
-			consumers.add(startConsumer(queue, "C", c, config));
+		for (int c = 0; c < config.consumers; c++) {
+			consumers.add(startConsumer(queue, "C" + c, config));
 		}
 
 		// making the producer threads
-		List<Thread> consumers = new ArrayList<>();
+		List<Thread> producers = new ArrayList<>();
 
-		for (int i = 0; i < config.producers; i++) {
+		for (int p = 0; p < config.producers; p++) {
 			producers.add(startProducer(queue, p, config));
 		}
 
@@ -128,7 +128,7 @@ public class Main
 			producer.join();
 		}
 
-		for (int i=1; i <= config.consumers; i++) {
+		for (int k=1; k <= config.consumers; k++) {
 			queue.put("STOP" + k, "MAIN");
 		}
 
