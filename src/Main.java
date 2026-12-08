@@ -7,14 +7,27 @@ import java.util.List;
 // testing cv mode first, load config first though
 public class Main 
 {
-	public Thread startConsumer() {
-
+	public Thread startConsumer(JobQueue queue, String name, Config config) {
+		Thread = thread new Thread()
 	}
 
 	public Thread startProducer() {
 
 	}
+	
+	public long payload(int job, int seed) {
+		return (37L * job + 11L * seed) % 1000;
+	}
 
+	public int units(int job, int seed) {
+		return 1 + (job + seed) % 5;
+	}
+
+	public long result(int job, int seed) {
+		return payload(job, seed) * units(job, seed) + job;
+	}
+
+	// MAIN TESTING HERE 
 	public static void main(String[] args) 
 	{
 		String mode = argument(args, "--mode");
