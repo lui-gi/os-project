@@ -39,7 +39,7 @@ public class JobQueue {
 	abstract String get(String actor) throws InterruptedException;
 
 	static boolean isStop(String item) {
-		return item.startsWith();
+		return item.startsWith("STOP");
 	}
 	
 	// will use this to change queue, update dem stats, and record whatever happened

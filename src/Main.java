@@ -27,7 +27,18 @@ public class Main
 		return payload(job, seed) * units(job, seed) + job;
 	}
 
-	
+	static String argument(String[] args, String flag) {
+		for (int i=0; i+1 < args.length; i++) {
+			if (args[i].equals(flag)) {
+				return args[i+1];
+			}
+		}
+
+		// if it didn't already return then somethin is wrong,
+		exit(1, "missing " + flag + "\nusage: java -cp out/src Main --mode cv|sem --config path/to/file --out directory);
+		return null;
+	}
+
 	static void exit(int status, String message) {
 		System.err.println("error: " + message);
 		System.exit(status);
