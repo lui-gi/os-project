@@ -27,6 +27,12 @@ public class Main
 		return payload(job, seed) * units(job, seed) + job;
 	}
 
+	
+	static void exit(int status, String message) {
+		System.err.println("error: " + message);
+		System.exit(status);
+	}
+
 	// MAIN TESTING HERE 
 	public static void main(String[] args) 
 	{
