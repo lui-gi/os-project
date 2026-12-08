@@ -32,3 +32,8 @@ java -cp out/src Main --mode sem --config config/public.txt --out results/sem/pu
 Reproducing test evidence:
 
 Development evidence:
+- the .git history should be in this zip file, so run `git log --oneline`
+- you can find my debugging of SemQueue.java there, or specifically use `git show 8c00cdc`
+- mode selection fix here as well: `git show 3c511e2`
+
+
