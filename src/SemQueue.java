@@ -16,10 +16,22 @@ public class SemQueue extends JobQueue {
 		super(capacity);
 		emptySlots = new Semaphore(capacity);
 	}
-
+	
+	// take permit before lock + give permit back afteer uunlocking
+	
+	// reserve free space, then enter crit sec, then insert, then unlock and leave, lastly announce
 	@Override
 	void put(String item, String actor) throws InterruptedException {}
-
+	emptySlots.acquire();
+	lock.lock();
+	try {
+		addAndLog(item, actor);
+	} finally {
+		lock.unlock();
+	}
+	fullSlots.release();
+	
+	// reserve itmem, remove head, unlock the n announce with one more free space
 	@Override 
 	void get(String actor) throws InterruptedException {}
 
