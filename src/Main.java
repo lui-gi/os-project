@@ -55,15 +55,15 @@ public class Main
 		return thread;
 	}
 	
-	public long payload(int job, int seed) {
+	static long payload(int job, int seed) {
 		return (37L * job + 11L * seed) % 1000;
 	}
 
-	public int units(int job, int seed) {
+	static int units(int job, int seed) {
 		return 1 + (job + seed) % 5;
 	}
 
-	public long result(int job, int seed) {
+	static long result(int job, int seed) {
 		return payload(job, seed) * units(job, seed) + job;
 	}
 
