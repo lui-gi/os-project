@@ -8,7 +8,33 @@ import java.util.List;
 public class Main 
 {
 	public Thread startConsumer(JobQueue queue, String name, Config config) {
-		Thread = thread new Thread()
+		Thread = thread new Thread(() -> {
+			try {
+				while(true) {
+					// snagging the jobs
+					String item = queue.get(name);
+					
+					if (JobQueue.isStop(item)) {
+						return;
+					}
+					// getting the int job value from the item string
+					int job = Integer.parseInt(item);
+
+					// now sleep? (idk any other way to do it without using sleep) if delay exists
+					if (config.delayMs > 0) {
+						Thread.sleep((long) units(job, config.seed) * config.delayMs);
+					}
+					
+					queue.done(name, job, result(job, config.seed));
+				}
+
+			} catch () {
+				exit(2, name + " was interrupted");
+			}
+		});
+
+		thread.start();
+		return thread;
 	}
 
 	public Thread startProducer() {
