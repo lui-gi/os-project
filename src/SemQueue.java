@@ -33,7 +33,7 @@ public class SemQueue extends JobQueue {
 	}	
 	// reserve itmem, remove head, unlock the n announce with one more free space
 	@Override 
-	void get(String actor) throws InterruptedException {
+	String get(String actor) throws InterruptedException {
 		fullSlots.acquire();
 		String item;
 		lock.lock();
@@ -41,7 +41,7 @@ public class SemQueue extends JobQueue {
 			item = removeAndLog(actor);
 
 		} finally {
-			lock.unlock;
+			lock.unlock();
 		}
 		emptySlots.release();
 		return item;
