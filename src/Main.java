@@ -85,7 +85,7 @@ public class Main
 	}
 
 	// MAIN TESTING HERE 
-	public static void main(String[] args) 
+	public static void main(String[] args) throws IOException, InterruptedException 
 	{
 		String mode = argument(args, "--mode");
 		String configFile = argument(args, "--config");
