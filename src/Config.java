@@ -25,21 +25,13 @@ public class Config {
     private static final int[] MIN = {0, 0, 1, 1, 1, 0};
     private static final int[] MAX = {9999, 10000, 8, 8, 64, 10};
 
-    private Config(int[] v) {
-        seed = v[0];
-        jobs = v[1];
-        producers = v[2];
-        consumers = v[3];
-        capacity = v[4];
-        delay_ms = v[5];
-    }
-    
+        
     // reads given file, reads thru all the lines
  	static Config load(String path) throws IOException {
 		Map<String, Integer> values = new HashMap<>();
 		
 		for (String line : Files.readAllLines(Path.of(path))) {
-			line = line.stop();
+			line = line.strip();
 			if (line.isEmpty() || line.startsWith("#")) {
 				continue;
 			}
@@ -82,14 +74,14 @@ public class Config {
 			}
 		}
 
-		Config.config = new Config();
+		Config config = new Config();
 		config.seed = values.get("seed");
-		config.jobs = ;
-		config.producers = ;
-		config.consumers = ;
-		config.capacity = ;
-		config.delayMs = ;
-		return config
+		config.jobs = values.get("jobs");
+		config.producers = values.get("producers");
+		config.consumers = values.get("consumers");
+		config.capacity = values.get("capacity");
+		config.delayMs = values.get("delay_ms");
+		return config;
 	}
 
 
