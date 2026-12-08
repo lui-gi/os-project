@@ -16,7 +16,7 @@ the shared queue must follow its protection rule.
 */
 
 // this is for fifo queue, lock + printing stats n stuff
-public class JobQueue {
+public abstract class JobQueue {
 	// max amt of stuff in the queue
 	final int capacity;
 	// my queue, which is fifo, holds job IDs or STOP
@@ -86,7 +86,7 @@ public class JobQueue {
 		int seq = events.size() + 1;
 
 		events.add(
-			seq + "," + actor + "," + event + "," + jobId + "," + queue,size() + "," + result
+			seq + "," + actor + "," + event + "," + jobId + "," + queue.size() + "," + result
 		);
 	}
 
